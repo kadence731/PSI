@@ -1,0 +1,88 @@
+[h1, x1, y1] = circle(3, 3, 2);    % Circle 1: center (8,5), radius 3
+[h2, x2, y2] = circle(6, 6, 2);    % Circle 2: center (2,5), radius 3
+
+% Open file for writing
+fid = fopen('data.circle', 'w');
+
+% Write header
+fprintf(fid, 'surf file from MATLAB\n\n');
+fprintf(fid, '%d points\n', length(x1) + length(x2));
+fprintf(fid, '%d lines\n\n', length(x1) + length(x2));
+
+% Write Points section
+fprintf(fid, 'Points\n\n');
+
+% Write circle 1 points
+for i = 1:length(x1)
+    fprintf(fid, '%d %.12g %.12g\n', i, x1(i), y1(i));
+end
+
+% Write circle 2 points
+for i = 1:length(x2)
+    fprintf(fid, '%d %.12g %.12g\n', length(x1)+i, x2(i), y2(i));
+end
+
+% Write Lines section
+fprintf(fid, '\nlines\n\n');
+
+% Write circle 1 lines (connects point i to point i+1)
+for i = 1:length(x1)-1
+    fprintf(fid, '%d %d %d\n', i, i, i+1);
+end
+fprintf(fid, '%d %d %d\n', length(x1), length(x1), 1);  % Close circle 1
+
+% Write circle 2 lines
+offset = length(x1);
+for i = 1:length(x2)-1
+    fprintf(fid, '%d %d %d\n', offset+i, offset+i, offset+i+1);
+end
+fprintf(fid, '%d %d %d\n', offset+length(x2), offset+length(x2), offset+1);  % Close circle 2
+
+fclose(fid);
+disp('File created: data.circle');
+File created: data.circle
+>> clf
+>> % Create your two circles and get coordinates
+[h1, x1, y1] = circle(3, 3, 2);    % Circle 1: center (8,5), radius 3
+[h2, x2, y2] = circle(6, 6, 2);    % Circle 2: center (2,5), radius 3
+
+% Open file for writing
+fid = fopen('data.circle', 'w');
+
+% Write header
+fprintf(fid, 'surf file from MATLAB\n\n');
+fprintf(fid, '%d points\n', length(x1) + length(x2));
+fprintf(fid, '%d lines\n\n', length(x1) + length(x2));
+
+% Write Points section
+fprintf(fid, 'Points\n\n');
+
+% Write circle 1 points
+for i = 1:length(x1)
+    fprintf(fid, '%d %.12g %.12g\n', i, x1(i), y1(i));
+end
+
+% Write circle 2 points
+for i = 1:length(x2)
+    fprintf(fid, '%d %.12g %.12g\n', length(x1)+i, x2(i), y2(i));
+end
+
+% Write Lines section
+fprintf(fid, '\nlines\n\n');
+
+% Write circle 1 lines (connects point i to point i+1)
+for i = 1:length(x1)-1
+    fprintf(fid, '%d %d %d\n', i, i+1, i);
+end
+fprintf(fid, '%d %d %d\n', length(x1), 1, length(x1));  % Close circle 1
+
+% Write circle 2 lines
+offset = length(x1);
+for i = 1:length(x2)-1
+    fprintf(fid, '%d %d %d\n', offset+i, offset+i+1, offset+i);
+end
+fprintf(fid, '%d %d %d\n', offset+length(x2), offset+1, offset+length(x2));  % Close circle 2
+
+fclose(fid);
+disp('File created: data.circle');
+File created: data.circle
